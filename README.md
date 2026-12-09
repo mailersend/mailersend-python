@@ -520,10 +520,10 @@ pretty_json = response.to_json(indent=2)
 # Custom JSON options
 unicode_json = response.to_json(ensure_ascii=False, indent=4)
 
-# Direct json.dumps() also works
+# Pass the response dictionary to the standard-library JSON encoder
 import json
 
-json_string = json.dumps(response)
+json_string = json.dumps(response.to_dict())
 ```
 
 ### Extract Raw Data

@@ -73,7 +73,7 @@ class APIResponse:
 
         # JSON conversion
         >>> json_str = response.to_json()                       # Method call
-        >>> json_str = json.dumps(response)                     # Direct serialization
+        >>> json_str = json.dumps(response.to_dict())           # Standard-library encoder
     """
 
     def __init__(
