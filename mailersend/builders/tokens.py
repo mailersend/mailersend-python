@@ -25,6 +25,7 @@ class TokensBuilder:
         self._domain_id: Optional[str] = None
         self._scopes: List[str] = []
         self._status: Optional[str] = None
+        self._expires_at: Optional[str] = None
 
     def page(self, page: int) -> "TokensBuilder":
         """Set the page number for pagination.
@@ -84,6 +85,19 @@ class TokensBuilder:
             Self for method chaining
         """
         self._domain_id = domain_id
+        return self
+
+    def expires_at(self, expires_at: str) -> "TokensBuilder":
+        """Set the token expiration date.
+
+        Args:
+            expires_at: The date as YYYY-MM-DD; the token works until the end
+                of that day (UTC)
+
+        Returns:
+            Self for method chaining
+        """
+        self._expires_at = expires_at
         return self
 
     def scopes(self, scopes: List[str]) -> "TokensBuilder":
@@ -344,6 +358,7 @@ class TokensBuilder:
         self._domain_id = None
         self._scopes = []
         self._status = None
+        self._expires_at = None
         return self
 
     def copy(self) -> "TokensBuilder":
@@ -360,6 +375,7 @@ class TokensBuilder:
         new_builder._domain_id = self._domain_id
         new_builder._scopes = self._scopes[:]
         new_builder._status = self._status
+        new_builder._expires_at = self._expires_at
         return new_builder
 
     # Build methods for each API operation
@@ -413,7 +429,10 @@ class TokensBuilder:
             raise ValueError("scopes are required for creating a token")
 
         return TokenCreateRequest(
-            name=self._name, domain_id=self._domain_id, scopes=self._scopes
+            name=self._name,
+            domain_id=self._domain_id,
+            scopes=self._scopes,
+            expires_at=self._expires_at,
         )
 
     def build_token_update(self) -> TokenUpdateRequest:

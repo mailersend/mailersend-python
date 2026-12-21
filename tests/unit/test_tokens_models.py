@@ -196,6 +196,21 @@ class TestTokenCreateRequest:
         }
         assert result == expected
 
+    def test_to_json_with_expires_at(self):
+        """Test to_json includes expires_at when set."""
+        request = TokenCreateRequest(
+            name="Test Token",
+            domain_id="domain123",
+            scopes=["email_full"],
+            expires_at="2027-01-31",
+        )
+        assert request.to_json() == {
+            "name": "Test Token",
+            "domain_id": "domain123",
+            "scopes": ["email_full"],
+            "expires_at": "2027-01-31",
+        }
+
 
 class TestTokenUpdateRequest:
     """Test TokenUpdateRequest model."""
