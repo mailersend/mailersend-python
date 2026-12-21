@@ -2505,6 +2505,25 @@ request = (
 response = ms.tokens.create_token(request)
 ```
 
+To create a token that expires, pass the date as `YYYY-MM-DD`. The token works until the end of that day (UTC):
+
+```python
+from mailersend import MailerSendClient, TokensBuilder
+
+ms = MailerSendClient()
+
+request = (
+    TokensBuilder()
+    .name("My API Token")
+    .scopes(["email_full"])
+    .domain_id("domain-id")
+    .expires_at("2027-01-31")
+    .build_token_create()
+)
+
+response = ms.tokens.create_token(request)
+```
+
 ### Pause / Unpause Token
 
 ```python

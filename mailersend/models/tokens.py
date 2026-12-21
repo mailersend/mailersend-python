@@ -1,6 +1,6 @@
 """Models for Tokens API."""
 
-from typing import List, Literal, Dict, Any
+from typing import List, Literal, Dict, Any, Optional
 
 from pydantic import Field, field_validator
 from .base import BaseModel
@@ -80,6 +80,7 @@ class TokenCreateRequest(BaseModel):
     name: str = Field(max_length=50)
     domain_id: str
     scopes: List[str] = Field(min_length=1)
+    expires_at: Optional[str] = None
 
     @field_validator("name")
     @classmethod
@@ -114,7 +115,16 @@ class TokenCreateRequest(BaseModel):
 
     def to_json(self) -> Dict[str, Any]:
         """Convert request to JSON data for API call."""
-        return {"name": self.name, "domain_id": self.domain_id, "scopes": self.scopes}
+        json_data = {
+            "name": self.name,
+            "domain_id": self.domain_id,
+            "scopes": self.scopes,
+        }
+
+        if self.expires_at is not None:
+            json_data["expires_at"] = self.expires_at
+
+        return json_data
 
 
 class TokenUpdateRequest(BaseModel):

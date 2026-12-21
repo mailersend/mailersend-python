@@ -89,6 +89,18 @@ class TestTokens:
         call = self.mock_client.request.call_args
         assert call.kwargs["method"] == "POST"
         assert call.kwargs["path"] == "token"
+        assert "expires_at" not in call.kwargs["body"]
+
+    async def test_create_token_sends_expires_at(self):
+        request = TokenCreateRequest(
+            name="My Token",
+            domain_id="dom123",
+            scopes=["email_full"],
+            expires_at="2027-01-31",
+        )
+        await resolve(self.resource.create_token(request))
+        call = self.mock_client.request.call_args
+        assert call.kwargs["body"]["expires_at"] == "2027-01-31"
 
     async def test_update_token_returns_api_response(self):
         request = TokenUpdateRequest(token_id="tok123", status="pause")

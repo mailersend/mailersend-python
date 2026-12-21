@@ -24,6 +24,7 @@ class TestTokensBuilderBasicMethods:
         assert builder._domain_id is None
         assert builder._scopes == []
         assert builder._status is None
+        assert builder._expires_at is None
 
     def test_page_method(self):
         """Test page method."""
@@ -81,6 +82,20 @@ class TestTokensBuilderBuildMethods:
         assert request.name == "Test Token"
         assert request.domain_id == "domain123"
         assert request.scopes == ["email_full"]
+        assert request.expires_at is None
+
+    def test_build_token_create_with_expires_at(self):
+        """Test build_token_create with expires_at."""
+        builder = TokensBuilder()
+        request = (
+            builder.name("Test Token")
+            .domain_id("domain123")
+            .add_scope("email_full")
+            .expires_at("2027-01-31")
+            .build_token_create()
+        )
+
+        assert request.expires_at == "2027-01-31"
 
     def test_build_token_create_missing_name(self):
         """Test build_token_create with missing name."""
